@@ -604,7 +604,7 @@ function registerUpdaterIpcHandlers() {
       timers.install = null;
       closeUpdaterWindow();
       try {
-        autoUpdater.quitAndInstall(false, true);
+        autoUpdater.quitAndInstall(true, true);
       } catch (error) {
         installationStarted = false;
         startupResolved = false;
