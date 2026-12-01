@@ -1,6 +1,6 @@
 {
   "name": "ultraconverter",
-  "version": "1.0.0",
+  "version": "0.1.1",
   "description": "UltraConverter is a desktop application designed to convert files of any **supported** type into **another** type with no issues.",
   "main": "src/main/main.js",
   "scripts": {
