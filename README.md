@@ -5,6 +5,7 @@
 ## Features
 
 - Multi-format file conversion
+- Image and video conversion
 - Automatic application updates
 - GitHub Releases integration
 - Dedicated update manager
@@ -19,6 +20,14 @@
 - Node.js
 - electron-updater
 - electron-builder
+- FFmpeg for video encoding
+
+## Video conversions
+
+Video conversion supports MP4, MKV, MOV, AVI, WEBM, WMV, and FLV. The Windows build
+bundles FFmpeg 6.1.1 from the `ffmpeg-static` package. FFmpeg is distributed under
+GPL-3.0-or-later; its license, build information, and third-party notice are included
+in the installed application under `resources/ffmpeg`.
 
 ## Installation
 

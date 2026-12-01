@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>File Conversion - UltraConverter</title>
+    <link rel="stylesheet" href="./styles/main.css" />
+    <link rel="stylesheet" href="./styles/conversion.css" />
+    <script type="module" src="../renderer/conversion.js"></script>
+  </head>
+  <body class="conversion-page">
+    <div class="conversion-shell">
+      <header class="topbar">
+        <div class="conversion-title">
+          <img src="../assets/UltraConverter.ico" alt="" />
+          <span id="conversion-window-title">File conversion</span>
+        </div>
+        <span class="topbar-label">ULTRACONVERTER</span>
+        <div class="window-controls">
+          <button
+            id="minimize-conversion-window"
+            class="window-control"
+            type="button"
+            aria-label="Minimize conversion window"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 11h10" />
+            </svg>
+          </button>
+          <button
+            id="close-conversion-window"
+            class="window-control close-control"
+            type="button"
+            aria-label="Close conversion window"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m4 4 8 8m0-8-8 8" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="conversion-content">
+        <section class="conversion-heading">
+          <p id="conversion-eyebrow" class="eyebrow">FILE CONVERTER</p>
+          <h1>Review and convert</h1>
+          <p id="conversion-status" role="status" aria-live="polite">
+            Preparing your conversion…
+          </p>
+        </section>
+
+        <section id="conversion-pipeline" class="conversion-pipeline" aria-label="File conversion steps">
+          <article class="pipeline-card pipeline-source">
+            <span class="pipeline-label">START</span>
+            <div class="pipeline-file-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <path d="M8 3.5h10l7 7V28H8z" />
+                <path d="M18 3.5v7h7M12 19l3-3 5 5 2-2 3 3" />
+                <circle cx="13" cy="12.5" r="1.5" />
+              </svg>
+            </div>
+            <span id="source-file-caption" class="pipeline-caption">Selected file</span>
+            <strong id="source-file-name" class="pipeline-file-name">Loading…</strong>
+          </article>
+
+          <span class="pipeline-arrow" aria-hidden="true">→</span>
+
+          <article class="pipeline-card pipeline-format">
+            <span class="pipeline-label">FROM</span>
+            <strong id="source-format" class="pipeline-format-value">—</strong>
+            <span id="source-step-caption" class="pipeline-caption">Decode</span>
+          </article>
+
+          <span class="pipeline-arrow" aria-hidden="true">→</span>
+
+          <article class="pipeline-card pipeline-format pipeline-target">
+            <span class="pipeline-label">TO</span>
+            <strong id="target-format" class="pipeline-format-value">—</strong>
+            <span id="target-step-caption" class="pipeline-caption">Encode</span>
+          </article>
+
+          <span class="pipeline-arrow" aria-hidden="true">→</span>
+
+          <article class="pipeline-card pipeline-result">
+            <span class="pipeline-label">FINAL RESULT</span>
+            <div id="result-placeholder" class="result-placeholder">
+              <span class="result-placeholder-icon" aria-hidden="true">✓</span>
+              <span id="result-placeholder-text">Your converted file will appear here.</span>
+            </div>
+            <img id="result-preview" class="result-preview" alt="Converted file preview" hidden />
+            <strong id="result-file-name" class="result-file-name" hidden></strong>
+            <span id="result-output-path" class="result-output-path" hidden></span>
+          </article>
+        </section>
+
+        <footer class="conversion-actions">
+          <div id="result-file-actions" class="result-file-actions" hidden>
+            <button id="open-output-file" class="dialog-button secondary-button" type="button">
+              Open file
+            </button>
+            <button id="show-output-file" class="dialog-button secondary-button" type="button">
+              Show in folder
+            </button>
+          </div>
+          <button id="cancel-conversion" class="dialog-button secondary-button" type="button" hidden>
+            Cancel conversion
+          </button>
+          <button id="start-conversion" class="dialog-button primary-button conversion-start-button" type="button" disabled>
+            Start conversion
+          </button>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

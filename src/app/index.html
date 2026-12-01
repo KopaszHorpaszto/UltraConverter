@@ -40,37 +40,148 @@
             </button>
           </div>
         </div>
-        <nav class="page-tabs" role="tablist" aria-label="Pages">
+        <nav class="page-tabs" aria-label="Primary navigation">
           <button
             id="home-tab"
             class="page-tab"
             type="button"
-            role="tab"
-            aria-selected="true"
-            aria-controls="home-page"
-            tabindex="0"
+            aria-current="page"
           >
             Home
           </button>
-          <button
-            id="converters-tab"
-            class="page-tab"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="converters-page"
-            tabindex="-1"
-          >
-            Converters
-          </button>
+          <div class="converter-menu-wrap">
+            <button
+              id="converters-button"
+              class="page-tab"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="converter-menu"
+            >
+              Converters
+            </button>
+            <div
+              id="converter-menu"
+              class="converter-menu"
+              role="menu"
+              aria-label="Converter categories"
+              hidden
+            >
+              <button
+                type="button"
+                role="menuitem"
+                data-converter-category="images"
+                data-format-menu="image-formats-menu"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="image-formats-menu"
+              >
+                Images
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                data-converter-category="video"
+                data-format-menu="video-formats-menu"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="video-formats-menu"
+              >
+                Video
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                data-converter-category="audio"
+                data-format-menu="audio-formats-menu"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="audio-formats-menu"
+              >
+                Audio
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                data-converter-category="documents-office"
+                data-format-menu="document-formats-menu"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="document-formats-menu"
+              >
+                Documents &amp; Office
+              </button>
+              <button type="button" role="menuitem" data-converter-category="other">Other</button>
+            </div>
+            <div
+              id="image-formats-menu"
+              class="converter-format-menu"
+              role="menu"
+              aria-label="Image formats"
+              hidden
+            >
+              <button type="button" role="menuitem" data-format="JPG">JPG</button>
+              <button type="button" role="menuitem" data-format="PNG">PNG</button>
+              <button type="button" role="menuitem" data-format="WEBP">WEBP</button>
+              <button type="button" role="menuitem" data-format="AVIF">AVIF</button>
+              <button type="button" role="menuitem" data-format="GIF">GIF</button>
+              <button type="button" role="menuitem" data-format="TIFF">TIFF</button>
+              <button type="button" role="menuitem" data-format="BMP">BMP</button>
+              <button type="button" role="menuitem" data-format="SVG">SVG</button>
+              <button type="button" role="menuitem" data-format="ICO">ICO</button>
+            </div>
+            <div
+              id="video-formats-menu"
+              class="converter-format-menu"
+              role="menu"
+              aria-label="Video formats"
+              hidden
+            >
+              <button type="button" role="menuitem" data-format="MP4">MP4</button>
+              <button type="button" role="menuitem" data-format="MKV">MKV</button>
+              <button type="button" role="menuitem" data-format="MOV">MOV</button>
+              <button type="button" role="menuitem" data-format="AVI">AVI</button>
+              <button type="button" role="menuitem" data-format="WEBM">WEBM</button>
+              <button type="button" role="menuitem" data-format="WMV">WMV</button>
+              <button type="button" role="menuitem" data-format="FLV">FLV</button>
+            </div>
+            <div
+              id="audio-formats-menu"
+              class="converter-format-menu"
+              role="menu"
+              aria-label="Audio formats"
+              hidden
+            >
+              <button type="button" role="menuitem" data-format="MP3">MP3</button>
+              <button type="button" role="menuitem" data-format="WAV">WAV</button>
+              <button type="button" role="menuitem" data-format="FLAC">FLAC</button>
+              <button type="button" role="menuitem" data-format="AAC">AAC</button>
+              <button type="button" role="menuitem" data-format="OGG">OGG</button>
+              <button type="button" role="menuitem" data-format="M4A">M4A</button>
+              <button type="button" role="menuitem" data-format="AIFF">AIFF</button>
+              <button type="button" role="menuitem" data-format="OPUS">OPUS</button>
+            </div>
+            <div
+              id="document-formats-menu"
+              class="converter-format-menu"
+              role="menu"
+              aria-label="Documents and Office formats"
+              hidden
+            >
+              <button type="button" role="menuitem" data-format="PDF">PDF</button>
+              <button type="button" role="menuitem" data-format="DOCX">DOCX</button>
+              <button type="button" role="menuitem" data-format="DOC">DOC</button>
+              <button type="button" role="menuitem" data-format="ODT">ODT</button>
+              <button type="button" role="menuitem" data-format="RTF">RTF</button>
+              <button type="button" role="menuitem" data-format="TXT">TXT</button>
+              <button type="button" role="menuitem" data-format="MD">MD</button>
+            </div>
+          </div>
         </nav>
         <span class="topbar-label">DESKTOP CONVERTER</span>
         <nav class="window-controls" aria-label="Window controls">
           <button class="window-control" type="button" aria-label="Minimize" title="Minimize" data-window-action="minimize">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" /></svg>
-          </button>
-          <button class="window-control" type="button" aria-label="Maximize" title="Maximize" data-window-action="toggle-maximize">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="0.5" /></svg>
           </button>
           <button class="window-control close-control" type="button" aria-label="Close" title="Close" data-window-action="close">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" /></svg>
@@ -81,10 +192,7 @@
       <main class="page-content">
         <section
           id="home-page"
-          class="workspace page-view"
-          role="tabpanel"
-          aria-labelledby="home-tab"
-          tabindex="0"
+          class="workspace"
         >
           <section class="intro" aria-labelledby="page-title">
             <p class="eyebrow">YOUR FILE WORKSPACE</p>
@@ -97,16 +205,6 @@
           </footer>
         </section>
 
-        <section
-          id="converters-page"
-          class="converters-page page-view"
-          role="tabpanel"
-          aria-labelledby="converters-tab"
-          tabindex="0"
-          hidden
-        >
-          <h1>Converters</h1>
-        </section>
       </main>
     </div>
 
@@ -160,6 +258,95 @@
           <button class="dialog-button primary-button" type="button" data-confirm-exit>
             Yes
           </button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog
+      id="converters-window"
+      class="app-window converters-window"
+      aria-labelledby="converters-window-title"
+    >
+      <header class="app-window-titlebar">
+        <h2 id="converters-window-title">Converters</h2>
+        <button
+          class="app-window-close"
+          type="button"
+          aria-label="Close converters"
+          data-close-dialog="converters-window"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m4 4 8 8m0-8-8 8" />
+          </svg>
+        </button>
+      </header>
+      <div class="app-window-content converters-window-content">
+        <div class="converter-browser-layout">
+          <div class="converter-browser-workspace">
+            <section
+              class="converter-browser-open-space"
+              aria-label="Supported formats"
+              aria-live="polite"
+            >
+              <p id="converter-category-message" class="converter-category-message">
+                Select a category on the left to show supported options.
+              </p>
+              <p
+                id="converter-support-note"
+                class="converter-category-message converter-support-note"
+                hidden
+              >
+                Image and video conversion are currently available. Other categories are not yet supported.
+              </p>
+              <div id="converter-format-options" class="converter-format-options" hidden></div>
+            </section>
+            <section class="converter-browser-bottom" aria-labelledby="conversion-instructions">
+              <h3 id="conversion-instructions">Choose the formats you want to convert</h3>
+              <div class="conversion-slots">
+                <div class="conversion-slot" id="source-slot" data-drop-slot="source" role="group" aria-label="Source format">
+                  <span class="conversion-slot-label">From</span>
+                  <span class="conversion-slot-placeholder">Drop a format here</span>
+                </div>
+                <div class="conversion-connector">
+                  <span class="conversion-flow-arrow" aria-hidden="true">→</span>
+                </div>
+                <div class="conversion-slot" id="target-slot" data-drop-slot="target" role="group" aria-label="Target format">
+                  <span class="conversion-slot-label">To</span>
+                  <span class="conversion-slot-placeholder">Drop a format here</span>
+                </div>
+              </div>
+              <div class="conversion-file-actions">
+                <span
+                  id="file-picker-status"
+                  class="conversion-file-picker-status"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                ></span>
+                <button
+                  id="choose-source-file"
+                  class="dialog-button primary-button choose-source-file-button"
+                  type="button"
+                  disabled
+                >
+                  Choose your file
+                </button>
+              </div>
+            </section>
+          </div>
+          <nav class="converter-browser-categories" aria-label="Converter categories">
+            <button type="button" class="converter-browser-category" data-browser-category="images" aria-pressed="false">Images</button>
+            <button type="button" class="converter-browser-category" data-browser-category="video" aria-pressed="false">Video</button>
+            <button type="button" class="converter-browser-category" data-browser-category="audio" aria-pressed="false">Audio</button>
+            <button type="button" class="converter-browser-category" data-browser-category="documents-office" aria-pressed="false">Documents &amp; Office</button>
+            <button type="button" class="converter-browser-category" data-browser-category="spreadsheets" aria-pressed="false">Spreadsheets</button>
+            <button type="button" class="converter-browser-category" data-browser-category="presentations" aria-pressed="false">Presentations</button>
+            <button type="button" class="converter-browser-category" data-browser-category="ebooks" aria-pressed="false">Ebooks</button>
+            <button type="button" class="converter-browser-category" data-browser-category="data-serialization" aria-pressed="false">Data &amp; Serialization</button>
+            <button type="button" class="converter-browser-category" data-browser-category="archives-compression" aria-pressed="false">Archives &amp; Compression</button>
+            <button type="button" class="converter-browser-category" data-browser-category="fonts" aria-pressed="false">Fonts</button>
+            <button type="button" class="converter-browser-category" data-browser-category="3d-models-cad" aria-pressed="false">3D Models &amp; CAD</button>
+          </nav>
         </div>
       </div>
     </dialog>

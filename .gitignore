@@ -158,3 +158,6 @@ vite.config.ts.timestamp-*
 
 # Electron build output
 release/
+
+# Tests
+tests/
