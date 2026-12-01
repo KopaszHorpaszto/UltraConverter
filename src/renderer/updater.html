@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UltraConverter Software Update Manager</title>
+    <link rel="stylesheet" href="./updater.css" />
+  </head>
+  <body>
+    <main class="updater-shell">
+      <header class="brand">
+        <img class="brand-icon" src="../assets/UltraConverter.ico" alt="" />
+        <div class="brand-copy">
+          <h1>UltraConverter</h1>
+          <p>SOFTWARE UPDATE MANAGER</p>
+        </div>
+        <span class="brand-glow" aria-hidden="true"></span>
+      </header>
+
+      <section class="update-card" aria-live="polite">
+        <div class="status-heading">
+          <span class="status-indicator" id="status-indicator" aria-hidden="true"></span>
+          <h2 id="status-title">Preparing UltraConverter...</h2>
+        </div>
+        <p class="status-description" id="status-description">
+          Preparing UltraConverter...
+        </p>
+
+        <div class="versions">
+          <div class="version-item">
+            <span>INSTALLED</span>
+            <strong id="installed-version">—</strong>
+          </div>
+          <div class="version-divider" aria-hidden="true"></div>
+          <div class="version-item">
+            <span>LATEST</span>
+            <strong id="latest-version">Checking...</strong>
+          </div>
+        </div>
+
+        <div class="progress-section" id="progress-section" hidden>
+          <div class="progress-track" role="progressbar" aria-label="Update download progress">
+            <span class="progress-fill" id="progress-fill"></span>
+          </div>
+          <div class="progress-details">
+            <span id="progress-percent">Waiting for download progress...</span>
+            <span id="progress-size"></span>
+          </div>
+        </div>
+
+        <p class="error-message" id="error-message" hidden></p>
+
+        <div class="actions">
+          <button class="button button-secondary" id="retry-button" type="button" hidden>
+            Retry download
+          </button>
+          <button class="button button-secondary" id="continue-button" type="button" hidden>
+            Continue to UltraConverter
+          </button>
+          <button class="button button-primary" id="install-button" type="button" hidden>
+            Restart &amp; Install Update
+          </button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span class="footer-dot" aria-hidden="true"></span>
+        Secure updates from UltraConverter
+      </footer>
+    </main>
+    <script src="./updater.js"></script>
+  </body>
+</html>

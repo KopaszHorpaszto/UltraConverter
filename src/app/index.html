@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A simple desktop workspace for file conversion."
+    />
+    <title>UltraConverter</title>
+    <link rel="stylesheet" href="./styles/main.css" />
+    <script type="module" src="../renderer/renderer.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="main-title-wrap">
+          <button
+            id="main-title"
+            class="main-title"
+            type="button"
+            aria-label="UltraConverter menu"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="main-title-menu"
+          >
+            <img
+              class="main-title-icon"
+              src="../assets/UltraConverter.ico"
+              alt=""
+            />
+            <span>UltraConverter</span>
+          </button>
+          <div id="main-title-menu" class="main-title-menu" role="menu" hidden>
+            <button type="button" role="menuitem" data-main-menu-action="settings">
+              Settings
+            </button>
+            <button type="button" role="menuitem" data-main-menu-action="exit">
+              Exit
+            </button>
+          </div>
+        </div>
+        <nav class="page-tabs" role="tablist" aria-label="Pages">
+          <button
+            id="home-tab"
+            class="page-tab"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="home-page"
+            tabindex="0"
+          >
+            Home
+          </button>
+          <button
+            id="converters-tab"
+            class="page-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="converters-page"
+            tabindex="-1"
+          >
+            Converters
+          </button>
+        </nav>
+        <span class="topbar-label">DESKTOP CONVERTER</span>
+        <nav class="window-controls" aria-label="Window controls">
+          <button class="window-control" type="button" aria-label="Minimize" title="Minimize" data-window-action="minimize">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" /></svg>
+          </button>
+          <button class="window-control" type="button" aria-label="Maximize" title="Maximize" data-window-action="toggle-maximize">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="0.5" /></svg>
+          </button>
+          <button class="window-control close-control" type="button" aria-label="Close" title="Close" data-window-action="close">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" /></svg>
+          </button>
+        </nav>
+      </header>
+
+      <main class="page-content">
+        <section
+          id="home-page"
+          class="workspace page-view"
+          role="tabpanel"
+          aria-labelledby="home-tab"
+          tabindex="0"
+        >
+          <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">YOUR FILE WORKSPACE</p>
+            <h1 id="page-title">Make your files work <span>for you.</span></h1>
+          </section>
+
+          <footer class="workspace-footer">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Ready when you are</span>
+          </footer>
+        </section>
+
+        <section
+          id="converters-page"
+          class="converters-page page-view"
+          role="tabpanel"
+          aria-labelledby="converters-tab"
+          tabindex="0"
+          hidden
+        >
+          <h1>Converters</h1>
+        </section>
+      </main>
+    </div>
+
+    <dialog
+      id="settings-window"
+      class="app-window settings-window"
+      aria-labelledby="settings-title"
+    >
+      <header class="app-window-titlebar">
+        <h2 id="settings-title">Settings</h2>
+        <button
+          class="app-window-close"
+          type="button"
+          aria-label="Close settings"
+          data-close-dialog="settings-window"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m4 4 8 8m0-8-8 8" />
+          </svg>
+        </button>
+      </header>
+      <div class="app-window-content">
+        <p>Settings are not available yet.</p>
+      </div>
+    </dialog>
+
+    <dialog
+      id="exit-window"
+      class="app-window exit-window"
+      aria-labelledby="exit-title"
+    >
+      <header class="app-window-titlebar">
+        <h2 id="exit-title">Confirm exit</h2>
+        <button
+          class="app-window-close"
+          type="button"
+          aria-label="Close confirmation"
+          data-close-dialog="exit-window"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m4 4 8 8m0-8-8 8" />
+          </svg>
+        </button>
+      </header>
+      <div class="app-window-content">
+        <p class="exit-question">Are you sure?</p>
+        <div class="confirmation-actions">
+          <button class="dialog-button secondary-button" type="button" data-cancel-exit>
+            No
+          </button>
+          <button class="dialog-button primary-button" type="button" data-confirm-exit>
+            Yes
+          </button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
