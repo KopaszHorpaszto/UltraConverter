@@ -1,5 +1,10 @@
 const windowControls = document.querySelector(".window-controls");
 const homeTab = document.querySelector("#home-tab");
+const addonsTab = document.querySelector("#addons-tab");
+const homePage = document.querySelector("#home-page");
+const homePageFrame = homePage.querySelector("iframe");
+const addonsPage = document.querySelector("#addons-page");
+const addonsPageFrame = addonsPage.querySelector("iframe");
 const convertersButton = document.querySelector("#converters-button");
 const converterMenuWrap = document.querySelector(".converter-menu-wrap");
 const converterMenu = document.querySelector("#converter-menu");
@@ -8,12 +13,12 @@ const converterCategoryFormats = {
   images: ["JPG", "PNG", "WEBP", "AVIF", "GIF", "TIFF", "BMP", "SVG", "ICO"],
   video: ["MP4", "MKV", "MOV", "AVI", "WEBM", "WMV", "FLV"],
   audio: ["MP3", "WAV", "FLAC", "AAC", "OGG", "M4A", "AIFF", "OPUS"],
-  "documents-office": ["PDF", "DOCX", "DOC", "ODT", "RTF", "TXT", "MD"],
+  "documents-office": [],
 };
 const browserCategoryButtons = [...document.querySelectorAll("[data-browser-category]")];
 const converterCategoryMessage = document.querySelector("#converter-category-message");
-const converterSupportNote = document.querySelector("#converter-support-note");
 const converterFormatOptions = document.querySelector("#converter-format-options");
+const converterAddonDownloadButton = document.querySelector("#converter-addon-download");
 const sourceSlot = document.querySelector("#source-slot");
 const targetSlot = document.querySelector("#target-slot");
 const chooseSourceFileButton = document.querySelector("#choose-source-file");
@@ -27,6 +32,7 @@ let activeFormatCategoryButton = null;
 let selectedConverterCategory = null;
 const supportedImageFormats = new Set(converterCategoryFormats.images);
 const supportedVideoFormats = new Set(converterCategoryFormats.video);
+const supportedAudioFormats = new Set(converterCategoryFormats.audio);
 const selectedConversionFormats = {
   source: null,
   target: null,
@@ -83,10 +89,6 @@ function renderConversionSlots() {
   renderConversionSlot(sourceSlot, "source");
   renderConversionSlot(targetSlot, "target");
   chooseSourceFileButton.disabled = !canStartConversion();
-  converterSupportNote.hidden =
-    !selectedConverterCategory ||
-    selectedConverterCategory === "images" ||
-    selectedConverterCategory === "video";
   filePickerStatus.hidden = true;
 }
 
@@ -101,6 +103,10 @@ function canStartConversion() {
     selectedConverterCategory === "video" &&
     supportedVideoFormats.has(sourceFormat) &&
     supportedVideoFormats.has(targetFormat)
+  ) || (
+    selectedConverterCategory === "audio" &&
+    supportedAudioFormats.has(sourceFormat) &&
+    supportedAudioFormats.has(targetFormat)
   );
 }
 
@@ -127,6 +133,7 @@ function placeFormatInSlot(format, category, requestedSlot) {
 function renderConverterCategory(category, initialFormat = null) {
   selectedConverterCategory = category;
   const supportedFormats = converterCategoryFormats[category] || [];
+  converterAddonDownloadButton.hidden = true;
 
   for (const button of browserCategoryButtons) {
     button.setAttribute("aria-pressed", String(button.dataset.browserCategory === category));
@@ -147,9 +154,20 @@ function renderConverterCategory(category, initialFormat = null) {
   }
 
   if (supportedFormats.length === 0) {
-    converterCategoryMessage.textContent = "No supported formats inside this category.";
+    converterCategoryMessage.textContent =
+      "No supported formats are downloaded inside this category.";
     converterCategoryMessage.hidden = false;
     converterFormatOptions.hidden = true;
+
+    const categoryButton = browserCategoryButtons.find(
+      (button) => button.dataset.browserCategory === category,
+    );
+    if (categoryButton) {
+      converterAddonDownloadButton.textContent =
+        `Download add-on: ${categoryButton.textContent.trim()}`;
+      converterAddonDownloadButton.title = "Add-on downloads are not available yet.";
+      converterAddonDownloadButton.hidden = false;
+    }
     return;
   }
 
@@ -191,6 +209,34 @@ function openConvertersWindow(category = null, initialFormat = null) {
   if (!convertersWindow.open) {
     convertersWindow.showModal();
   }
+}
+
+function startQuickConversion(category, sourceFormat, targetFormat) {
+  const supportedFormats = converterCategoryFormats[category] || [];
+  if (!supportedFormats.includes(sourceFormat) || !supportedFormats.includes(targetFormat)) {
+    console.error("A quick-conversion shortcut references unsupported formats.", {
+      category,
+      sourceFormat,
+      targetFormat,
+    });
+    return;
+  }
+
+  setConverterMenuOpen(false);
+  renderConverterCategory(category, sourceFormat);
+  if (!placeFormatInSlot(targetFormat, category, "target")) {
+    console.error("Unable to set the quick-conversion target format.", {
+      category,
+      sourceFormat,
+      targetFormat,
+    });
+    return;
+  }
+
+  if (!convertersWindow.open) {
+    convertersWindow.showModal();
+  }
+  chooseSourceFileButton.click();
 }
 
 function positionActiveFormatMenu() {
@@ -283,6 +329,30 @@ function setMainTitleMenuOpen(isOpen) {
   mainTitleMenu.hidden = !isOpen;
 }
 
+function showWorkspacePage(page, tab) {
+  const isHomePage = page === homePage;
+  const currentPage = isHomePage ? addonsPage : homePage;
+  const currentTab = isHomePage ? addonsTab : homeTab;
+  setConverterMenuOpen(false);
+
+  if (!page.hidden) {
+    return;
+  }
+
+  currentPage.hidden = true;
+  page.hidden = false;
+  currentTab.removeAttribute("aria-current");
+  tab.setAttribute("aria-current", "page");
+  page.classList.remove("page-entering");
+  void page.offsetWidth;
+  page.classList.add("page-entering");
+  page.addEventListener(
+    "animationend",
+    () => page.classList.remove("page-entering"),
+    { once: true },
+  );
+}
+
 windowControls.addEventListener("click", (event) => {
   const button = event.target.closest("[data-window-action]");
 
@@ -333,6 +403,42 @@ for (const button of browserCategoryButtons) {
     renderConverterCategory(button.dataset.browserCategory);
   });
 }
+
+window.addEventListener("message", (event) => {
+  const message = event.data;
+  if (
+    event.source !== homePageFrame.contentWindow ||
+    !message ||
+    message.type !== "ultraconverter:quick-conversion" ||
+    typeof message.category !== "string" ||
+    typeof message.sourceFormat !== "string" ||
+    typeof message.targetFormat !== "string"
+  ) {
+    return;
+  }
+
+  startQuickConversion(message.category, message.sourceFormat, message.targetFormat);
+});
+
+window.addEventListener("message", async (event) => {
+  if (
+    event.source !== addonsPageFrame.contentWindow ||
+    !event.data ||
+    event.data.type !== "ultraconverter:open-addon-source"
+  ) {
+    return;
+  }
+
+  try {
+    await window.externalLinks.openAddonSource();
+  } catch (error) {
+    console.error("Unable to open the add-on source repository:", error);
+    addonsPageFrame.contentWindow.postMessage(
+      { type: "ultraconverter:open-addon-source-error" },
+      "*",
+    );
+  }
+});
 
 converterMenu.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight") {
@@ -488,4 +594,5 @@ document.querySelector("[data-confirm-exit]").addEventListener("click", () => {
   window.windowControls.close();
 });
 
-homeTab.addEventListener("click", () => setConverterMenuOpen(false));
+homeTab.addEventListener("click", () => showWorkspacePage(homePage, homeTab));
+addonsTab.addEventListener("click", () => showWorkspacePage(addonsPage, addonsTab));

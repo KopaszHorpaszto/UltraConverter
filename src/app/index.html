@@ -46,8 +46,17 @@
             class="page-tab"
             type="button"
             aria-current="page"
+            aria-controls="home-page"
           >
             Home
+          </button>
+          <button
+            id="addons-tab"
+            class="page-tab"
+            type="button"
+            aria-controls="addons-page"
+          >
+            Add-ons
           </button>
           <div class="converter-menu-wrap">
             <button
@@ -100,17 +109,6 @@
               >
                 Audio
               </button>
-              <button
-                type="button"
-                role="menuitem"
-                data-converter-category="documents-office"
-                data-format-menu="document-formats-menu"
-                aria-haspopup="menu"
-                aria-expanded="false"
-                aria-controls="document-formats-menu"
-              >
-                Documents &amp; Office
-              </button>
               <button type="button" role="menuitem" data-converter-category="other">Other</button>
             </div>
             <div
@@ -161,21 +159,6 @@
               <button type="button" role="menuitem" data-format="AIFF">AIFF</button>
               <button type="button" role="menuitem" data-format="OPUS">OPUS</button>
             </div>
-            <div
-              id="document-formats-menu"
-              class="converter-format-menu"
-              role="menu"
-              aria-label="Documents and Office formats"
-              hidden
-            >
-              <button type="button" role="menuitem" data-format="PDF">PDF</button>
-              <button type="button" role="menuitem" data-format="DOCX">DOCX</button>
-              <button type="button" role="menuitem" data-format="DOC">DOC</button>
-              <button type="button" role="menuitem" data-format="ODT">ODT</button>
-              <button type="button" role="menuitem" data-format="RTF">RTF</button>
-              <button type="button" role="menuitem" data-format="TXT">TXT</button>
-              <button type="button" role="menuitem" data-format="MD">MD</button>
-            </div>
           </div>
         </nav>
         <span class="topbar-label">DESKTOP CONVERTER</span>
@@ -192,17 +175,27 @@
       <main class="page-content">
         <section
           id="home-page"
-          class="workspace"
+          class="workspace home-workspace"
+          aria-label="Home"
         >
-          <section class="intro" aria-labelledby="page-title">
-            <p class="eyebrow">YOUR FILE WORKSPACE</p>
-            <h1 id="page-title">Make your files work <span>for you.</span></h1>
-          </section>
+          <iframe
+            class="workspace-page-frame"
+            src="../renderer/home.html"
+            title="Home page"
+          ></iframe>
+        </section>
 
-          <footer class="workspace-footer">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Ready when you are</span>
-          </footer>
+        <section
+          id="addons-page"
+          class="workspace addons-workspace"
+          aria-label="Add-ons"
+          hidden
+        >
+          <iframe
+            class="workspace-page-frame"
+            src="../renderer/addons.html"
+            title="Add-ons page"
+          ></iframe>
         </section>
 
       </main>
@@ -291,13 +284,6 @@
               <p id="converter-category-message" class="converter-category-message">
                 Select a category on the left to show supported options.
               </p>
-              <p
-                id="converter-support-note"
-                class="converter-category-message converter-support-note"
-                hidden
-              >
-                Image and video conversion are currently available. Other categories are not yet supported.
-              </p>
               <div id="converter-format-options" class="converter-format-options" hidden></div>
             </section>
             <section class="converter-browser-bottom" aria-labelledby="conversion-instructions">
@@ -348,6 +334,13 @@
             <button type="button" class="converter-browser-category" data-browser-category="3d-models-cad" aria-pressed="false">3D Models &amp; CAD</button>
           </nav>
         </div>
+        <button
+          id="converter-addon-download"
+          class="converter-addon-download"
+          type="button"
+          disabled
+          hidden
+        ></button>
       </div>
     </dialog>
   </body>

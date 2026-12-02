@@ -13,6 +13,7 @@ const cancelButton = document.querySelector("#cancel-conversion");
 const resultPlaceholder = document.querySelector("#result-placeholder");
 const resultPlaceholderText = document.querySelector("#result-placeholder-text");
 const resultPreview = document.querySelector("#result-preview");
+const resultAudio = document.querySelector("#result-audio");
 const resultFileName = document.querySelector("#result-file-name");
 const resultOutputPath = document.querySelector("#result-output-path");
 const resultFileActions = document.querySelector("#result-file-actions");
@@ -30,7 +31,7 @@ function renderSetup(setup) {
     typeof setup.fileName !== "string" ||
     typeof setup.sourceFormat !== "string" ||
     typeof setup.targetFormat !== "string" ||
-    !["image", "video"].includes(setup.mediaType)
+    !["image", "video", "audio"].includes(setup.mediaType)
   ) {
     setStatus("The conversion details could not be loaded.", "error");
     return;
@@ -38,7 +39,7 @@ function renderSetup(setup) {
 
   mediaType = setup.mediaType;
   const isVideo = mediaType === "video";
-  const mediaLabel = isVideo ? "video" : "image";
+  const mediaLabel = mediaType;
   document.title = `${mediaLabel[0].toUpperCase()}${mediaLabel.slice(1)} Conversion - UltraConverter`;
   conversionTitle.textContent = `${mediaLabel[0].toUpperCase()}${mediaLabel.slice(1)} conversion`;
   conversionEyebrow.textContent = `${mediaLabel.toUpperCase()} CONVERTER`;
@@ -57,8 +58,18 @@ function renderSetup(setup) {
 }
 
 function renderResult(result) {
-  resultPreview.src = result.previewDataUrl;
-  resultPreview.hidden = false;
+  const isAudio = mediaType === "audio";
+  resultPreview.hidden = isAudio;
+  resultAudio.hidden = !isAudio;
+  if (isAudio) {
+    resultAudio.src = result.audioUrl;
+    resultAudio.load();
+  } else {
+    resultAudio.pause();
+    resultAudio.removeAttribute("src");
+    resultAudio.load();
+    resultPreview.src = result.previewDataUrl;
+  }
   resultPlaceholder.hidden = true;
   resultFileName.textContent = result.fileName;
   resultFileName.title = result.fileName;
@@ -75,6 +86,7 @@ function renderResult(result) {
 async function runConversion() {
   startButton.disabled = true;
   cancelButton.hidden = true;
+  resultAudio.pause();
   setStatus("Choose an output location in the Save As dialog.");
 
   try {
@@ -92,7 +104,9 @@ async function runConversion() {
       result.status !== "completed" ||
       typeof result.fileName !== "string" ||
       typeof result.outputPath !== "string" ||
-      typeof result.previewDataUrl !== "string"
+      (mediaType === "audio"
+        ? typeof result.audioUrl !== "string"
+        : typeof result.previewDataUrl !== "string")
     ) {
       throw new Error("The conversion did not return a valid result.");
     }
@@ -117,12 +131,12 @@ async function cancelConversion() {
   try {
     const result = await window.conversionWindow.cancel();
     if (result.status === "not-running") {
-      setStatus("No video conversion is currently running.", "error");
+      setStatus(`No ${mediaType} conversion is currently running.`, "error");
     }
   } catch (error) {
-    console.error("Unable to cancel the video conversion:", error);
+    console.error(`Unable to cancel the ${mediaType} conversion:`, error);
     setStatus(
-      error instanceof Error ? error.message : "Unable to cancel the video conversion.",
+      error instanceof Error ? error.message : `Unable to cancel the ${mediaType} conversion.`,
       "error",
     );
     cancelButton.disabled = false;
@@ -142,7 +156,7 @@ const unsubscribeSetup = window.conversionWindow.onSetup(renderSetup);
 const unsubscribeProgress = window.conversionWindow.onProgress((progress) => {
   if (typeof progress?.message === "string") {
     setStatus(progress.message);
-    cancelButton.hidden = mediaType !== "video";
+    cancelButton.hidden = mediaType === "image";
     cancelButton.disabled = false;
   }
 });

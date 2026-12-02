@@ -9,3 +9,7 @@ contextBridge.exposeInMainWorld("filePicker", {
   chooseSourceFile: (format, targetFormat) =>
     ipcRenderer.invoke("file-picker:choose-source", format, targetFormat),
 });
+
+contextBridge.exposeInMainWorld("externalLinks", {
+  openAddonSource: () => ipcRenderer.invoke("addons:open-source"),
+});

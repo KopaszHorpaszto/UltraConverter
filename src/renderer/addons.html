@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recommended converter packs - UltraConverter</title>
+    <link rel="stylesheet" href="./addons.css" />
+    <script type="module" src="./addons.js"></script>
+  </head>
+  <body>
+    <main class="addons-content">
+      <p class="eyebrow">ADD-ONS</p>
+      <h1 id="addons-page-title">Recommended converter packs</h1>
+      <section class="converter-pack-panel" aria-label="Recommended converter packs">
+        <div class="pack-carousel">
+          <button
+            class="pack-carousel-arrow"
+            type="button"
+            data-pack-direction="-1"
+            aria-label="Previous converter packs"
+            aria-controls="converter-packs"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 5-7 7 7 7" />
+            </svg>
+          </button>
+          <div id="converter-packs" class="converter-pack-grid" aria-live="polite"></div>
+          <button
+            class="pack-carousel-arrow"
+            type="button"
+            data-pack-direction="1"
+            aria-label="Next converter packs"
+            aria-controls="converter-packs"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 5 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+        <button
+          id="toggle-all-packs"
+          class="show-all-packs"
+          type="button"
+          aria-expanded="false"
+          aria-controls="converter-packs"
+        >
+          <span id="show-all-packs-label">Show all</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m4 6 4 4 4-4" />
+          </svg>
+        </button>
+      </section>
+    </main>
+    <dialog
+      id="pack-details-window"
+      class="pack-details-window"
+      aria-labelledby="pack-details-title"
+    >
+      <header class="pack-details-titlebar">
+        <h2 id="pack-details-title"></h2>
+        <div class="pack-details-controls">
+          <button
+            id="pack-download-button"
+            class="pack-details-icon-button"
+            type="button"
+            aria-label="Download converter pack"
+            title="Pack downloads are not available yet."
+            disabled
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" />
+            </svg>
+          </button>
+          <button
+            id="close-pack-details"
+            class="pack-details-icon-button pack-details-close"
+            type="button"
+            aria-label="Close pack details"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m4 4 8 8m0-8-8 8" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <section class="pack-details-content" aria-labelledby="pack-formats-heading">
+        <h3 id="pack-formats-heading">Supported formats</h3>
+        <ul id="pack-format-list" class="pack-format-list"></ul>
+      </section>
+      <footer class="pack-details-footer">
+        <span id="pack-source-status" role="status" aria-live="polite"></span>
+        <a
+          id="pack-source-link"
+          class="pack-source-link"
+          href="https://github.com/KopaszHorpaszto/UltraConverter-Add-ons"
+          rel="noopener noreferrer"
+        >
+          Download source
+        </a>
+      </footer>
+    </dialog>
+  </body>
+</html>

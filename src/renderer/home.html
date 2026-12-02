@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UltraConverter Home</title>
+    <link rel="stylesheet" href="./home.css" />
+    <script type="module" src="./home.js"></script>
+  </head>
+  <body>
+    <main class="home-content">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">YOUR FILE WORKSPACE</p>
+        <h1 id="page-title">Make your files work <span>for you.</span></h1>
+      </section>
+
+      <section class="quick-conversions" aria-labelledby="quick-conversions-title">
+        <h2 id="quick-conversions-title">Popular conversions</h2>
+        <div class="quick-conversion-grid">
+          <article class="quick-conversion-group">
+            <h3>Images</h3>
+            <div class="quick-conversion-actions">
+              <button
+                class="quick-conversion-option"
+                type="button"
+                data-quick-conversion
+                data-category="images"
+                data-source-format="PNG"
+                data-target-format="JPG"
+                aria-label="Convert PNG to JPG"
+              >
+                <span>PNG</span>
+                <span class="quick-conversion-arrow" aria-hidden="true">→</span>
+                <span>JPG</span>
+              </button>
+              <span class="quick-conversion-divider" aria-hidden="true"></span>
+              <button
+                class="quick-conversion-option"
+                type="button"
+                data-quick-conversion
+                data-category="images"
+                data-source-format="JPG"
+                data-target-format="PNG"
+                aria-label="Convert JPG to PNG"
+              >
+                <span>JPG</span>
+                <span class="quick-conversion-arrow" aria-hidden="true">→</span>
+                <span>PNG</span>
+              </button>
+            </div>
+          </article>
+          <article class="quick-conversion-group">
+            <h3>Audio</h3>
+            <div class="quick-conversion-actions">
+              <button
+                class="quick-conversion-option"
+                type="button"
+                data-quick-conversion
+                data-category="audio"
+                data-source-format="MP3"
+                data-target-format="OGG"
+                aria-label="Convert MP3 to OGG"
+              >
+                <span>MP3</span>
+                <span class="quick-conversion-arrow" aria-hidden="true">→</span>
+                <span>OGG</span>
+              </button>
+              <span class="quick-conversion-divider" aria-hidden="true"></span>
+              <button
+                class="quick-conversion-option"
+                type="button"
+                data-quick-conversion
+                data-category="audio"
+                data-source-format="OGG"
+                data-target-format="MP3"
+                aria-label="Convert OGG to MP3"
+              >
+                <span>OGG</span>
+                <span class="quick-conversion-arrow" aria-hidden="true">→</span>
+                <span>MP3</span>
+              </button>
+            </div>
+          </article>
+          <article class="quick-conversion-group">
+            <h3>Video</h3>
+            <div class="quick-conversion-actions">
+              <button
+                class="quick-conversion-option"
+                type="button"
+                data-quick-conversion
+                data-category="video"
+                data-source-format="MP4"
+                data-target-format="MKV"
+                aria-label="Convert MP4 to MKV"
+              >
+                <span>MP4</span>
+                <span class="quick-conversion-arrow" aria-hidden="true">→</span>
+                <span>MKV</span>
+              </button>
+              <span class="quick-conversion-divider" aria-hidden="true"></span>
+              <button
+                class="quick-conversion-option"
+                type="button"
+                data-quick-conversion
+                data-category="video"
+                data-source-format="MKV"
+                data-target-format="MP4"
+                aria-label="Convert MKV to MP4"
+              >
+                <span>MKV</span>
+                <span class="quick-conversion-arrow" aria-hidden="true">→</span>
+                <span>MP4</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="workspace-footer">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Ready when you are</span>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,16 +1,21 @@
 const path = require("node:path");
 const fs = require("node:fs");
 const { randomUUID } = require("node:crypto");
+const { pathToFileURL } = require("node:url");
 const { app, BrowserWindow, dialog, ipcMain, shell } = require("electron");
 const {
   convertImage,
   supportedImageFormats,
-} = require("./imagesconverterlogic");
+} = require("./converter/imagesconverterlogic");
 const {
   convertVideo,
   createVideoThumbnail,
   supportedVideoFormats,
-} = require("./videoconverterlogic");
+} = require("./converter/videoconverterlogic");
+const {
+  convertAudio,
+  supportedAudioFormats,
+} = require("./converter/audioconverterlogic");
 const ffmpegStaticPath = require("ffmpeg-static");
 
 const UPDATE_CHECK_TIMEOUT_MS = Math.max(
@@ -42,16 +47,10 @@ const SOURCE_FORMAT_EXTENSIONS = Object.freeze({
   M4A: ["m4a"],
   AIFF: ["aif", "aiff"],
   OPUS: ["opus"],
-  PDF: ["pdf"],
-  DOCX: ["docx"],
-  DOC: ["doc"],
-  ODT: ["odt"],
-  RTF: ["rtf"],
-  TXT: ["txt"],
-  MD: ["md"],
 });
 const SUPPORTED_IMAGE_FORMATS = new Set(supportedImageFormats);
 const SUPPORTED_VIDEO_FORMATS = new Set(supportedVideoFormats);
+const SUPPORTED_AUDIO_FORMATS = new Set(supportedAudioFormats);
 const APP_ICON_PATH = path.join(__dirname, "..", "assets", "UltraConverter.ico");
 const MAIN_WINDOW_PATH = path.join(__dirname, "..", "app", "index.html");
 const CONVERSION_WINDOW_PATH = path.join(__dirname, "..", "app", "conversion.html");
@@ -61,6 +60,7 @@ const CONVERSION_PRELOAD_PATH = path.join(__dirname, "conversion-preload.js");
 const FFMPEG_EXECUTABLE_PATH = app.isPackaged
   ? path.join(process.resourcesPath, "ffmpeg", "ffmpeg.exe")
   : ffmpegStaticPath;
+const ADDON_SOURCE_URL = "https://github.com/KopaszHorpaszto/UltraConverter-Add-ons";
 const FILE_PICKER_STATE_PATH = path.join(app.getPath("userData"), "file-picker-state.json");
 const timers = {
   check: null,
@@ -331,7 +331,7 @@ async function createConversionWindow(
     }
   });
   window.on("close", () => {
-    if (session.mediaType === "video" && session.isConverting) {
+    if (session.mediaType !== "image" && session.isConverting) {
       session.cancelRequested = true;
       session.ffmpegProcess?.kill();
     }
@@ -984,6 +984,11 @@ if (hasSingleInstanceLock) {
     getWindowFromEvent(event).close();
   });
 
+  ipcMain.handle("addons:open-source", async (event) => {
+    getMainWindowFromEvent(event);
+    await shell.openExternal(ADDON_SOURCE_URL);
+  });
+
   ipcMain.handle("conversion:start", async (event) => {
     const session = getConversionSessionFromEvent(event);
     if (session.isConverting) {
@@ -1036,7 +1041,12 @@ if (hasSingleInstanceLock) {
         await fs.promises.writeFile(outputPath, outputData);
       } else {
         temporaryOutputPath = getTemporaryOutputPath(outputPath);
-        sendConversionProgress(session, "Converting video and audio streams…");
+        sendConversionProgress(
+          session,
+          session.mediaType === "video"
+            ? "Converting video and audio streams…"
+            : "Converting audio…",
+        );
         const onProcess = (childProcess) => {
           session.ffmpegProcess = childProcess;
           if (childProcess && session.cancelRequested) {
@@ -1044,7 +1054,8 @@ if (hasSingleInstanceLock) {
           }
         };
 
-        await convertVideo(
+        const convertMedia = session.mediaType === "video" ? convertVideo : convertAudio;
+        await convertMedia(
           session.inputPath,
           temporaryOutputPath,
           session.targetFormat,
@@ -1054,13 +1065,15 @@ if (hasSingleInstanceLock) {
           return { status: "cancelled" };
         }
 
-        sendConversionProgress(session, "Preparing the video preview…");
-        previewData = await createVideoThumbnail(temporaryOutputPath, {
-          ffmpegPath: FFMPEG_EXECUTABLE_PATH,
-          onProcess,
-        });
-        if (session.cancelRequested) {
-          return { status: "cancelled" };
+        if (session.mediaType === "video") {
+          sendConversionProgress(session, "Preparing the video preview…");
+          previewData = await createVideoThumbnail(temporaryOutputPath, {
+            ffmpegPath: FFMPEG_EXECUTABLE_PATH,
+            onProcess,
+          });
+          if (session.cancelRequested) {
+            return { status: "cancelled" };
+          }
         }
 
         await fs.promises.rename(temporaryOutputPath, outputPath);
@@ -1069,13 +1082,18 @@ if (hasSingleInstanceLock) {
 
       session.outputPath = outputPath;
 
-      return {
+      const result = {
         status: "completed",
         mediaType: session.mediaType,
         fileName: path.basename(outputPath),
         outputPath,
-        previewDataUrl: `data:image/png;base64,${previewData.toString("base64")}`,
       };
+      if (session.mediaType === "audio") {
+        result.audioUrl = pathToFileURL(outputPath).href;
+      } else {
+        result.previewDataUrl = `data:image/png;base64,${previewData.toString("base64")}`;
+      }
+      return result;
     } catch (error) {
       if (session.cancelRequested) {
         return { status: "cancelled" };
@@ -1093,7 +1111,7 @@ if (hasSingleInstanceLock) {
 
   ipcMain.handle("conversion:cancel", (event) => {
     const session = getConversionSessionFromEvent(event);
-    if (!session.isConverting || session.mediaType !== "video") {
+    if (!session.isConverting || session.mediaType === "image") {
       return { status: "not-running" };
     }
 
@@ -1133,11 +1151,18 @@ if (hasSingleInstanceLock) {
       const isVideoConversion =
         SUPPORTED_VIDEO_FORMATS.has(format) &&
         SUPPORTED_VIDEO_FORMATS.has(targetFormat);
+      const isAudioConversion =
+        SUPPORTED_AUDIO_FORMATS.has(format) &&
+        SUPPORTED_AUDIO_FORMATS.has(targetFormat);
 
-      if (!isImageConversion && !isVideoConversion) {
+      if (!isImageConversion && !isVideoConversion && !isAudioConversion) {
         throw new Error("Choose supported source and target formats from the same category.");
       }
-      const mediaType = isImageConversion ? "image" : "video";
+      const mediaType = isImageConversion
+        ? "image"
+        : isVideoConversion
+          ? "video"
+          : "audio";
 
       const extensions = SOURCE_FORMAT_EXTENSIONS[format];
       const result = await dialog.showOpenDialog(window, {
